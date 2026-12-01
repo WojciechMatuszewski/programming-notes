@@ -177,3 +177,11 @@ Overall, I'm unsure if this section of the workshop is valuable at all. It's a b
   - The idea is for the agent to read this file and then know what files it needs to load when using a given primitive.
 
 - Giving the agents a way to test their changes is critical. **Tests are often not enough**. Testing changes end-to-end is the most valuable thing you can enable for agents.
+
+## AI-Native Product Development
+
+Kent touches on something quite interesting here: **previews, architecture diagrams, etc could be useful for you, but they also _force_ the agent to actually consider the approach they take**. When writing such diagram, the agent can be like "hey, so this is not right, let me reconsider...".
+
+Relevant to what I'm working on, Kent has _three_ AI reviewers running on each PR and they each find different things. That's quite fascinating to me. I wonder if a good strategy is to literally run the same agents multiple times on a given PR?
+
+Determinism is the way to go since you do not have to pay anything (apart from the compute) when running linting checks. **Shift as much as possible to the linting checks**. Those are very reliable and you can catch surprising amount of issues this way, way before any kind of AI reviewer runs on the code.
