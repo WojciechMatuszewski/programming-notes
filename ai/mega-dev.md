@@ -209,3 +209,11 @@ Determinism is the way to go since you do not have to pay anything (apart from t
 - Cleanup does not only pertain to code. **It also applies to the documentation**.
 
   - Kent mentions that agents often write documentation as if they were writing a changelog. **We can amend the docs via agent CRON job or similar methods**. Anyway, the name of the game is cleanup!
+
+## Q&A with Kent
+
+- ADRs are very important. Make sure to instruct your agent to write them. But how would you keep them up to date? You have a CRON job that runs, looks at the past PRs and updates the documentation / ADRs.
+
+- Kent mentions that they would not bother with a custom code-review solution. They bet on the fact that agents will be so good in the future that no code review will be needed. I'm 50/50 here.
+
+  - Betting on agents improving makes sense to me, but then how would you ever expect a 3rd party offering to integrate with _your_ codebase perfectly? I'm unsure that's possible.
