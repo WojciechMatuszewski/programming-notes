@@ -185,3 +185,27 @@ Kent touches on something quite interesting here: **previews, architecture diagr
 Relevant to what I'm working on, Kent has _three_ AI reviewers running on each PR and they each find different things. That's quite fascinating to me. I wonder if a good strategy is to literally run the same agents multiple times on a given PR?
 
 Determinism is the way to go since you do not have to pay anything (apart from the compute) when running linting checks. **Shift as much as possible to the linting checks**. Those are very reliable and you can catch surprising amount of issues this way, way before any kind of AI reviewer runs on the code.
+
+## Verifying Product Outcomes
+
+- Feature flags! They allow you to turn one-way-door decision into two-way-door decision.
+
+  - Those are great, but they can accumulate and cause debt if you forget to remove them.
+
+- Kent talks about the "ship report" - basically the agent is monitoring the PR pipeline and makes sure that all is well after it's merged.
+
+- Backups are still a thing. No excuses, especially when you let agents merge changes in your repo.
+
+## Products That Learn After Release
+
+- **Giving agents a way to "complain" and report friction** is a great way to learn what's broken in your setup.
+
+  - The issue with agents nowadays is that they are _very_ happy to find workarounds. Ton of workarounds for every problem you might have. So your stuff might be broken, but the agent might still conclude that everything is fine!
+
+- When writing code manually, you naturally go through the cycles of _expanding_ and _contracting_ the codebase – you clean up after yourself. With agents, that is usually not the case. Their default mode of operation is "more stuff".
+
+  - That is quite problematic. With time, your codebase will grow and tests will take a very long time to execute. **Consider a daily/weekly/<whatever time frame> job that would look at things you could delete in your codebase**.
+
+- Cleanup does not only pertain to code. **It also applies to the documentation**.
+
+  - Kent mentions that agents often write documentation as if they were writing a changelog. **We can amend the docs via agent CRON job or similar methods**. Anyway, the name of the game is cleanup!
